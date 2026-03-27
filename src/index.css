@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Climate+Crisis:YEAR@1979&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 0 80% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 80% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 80% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 26%;
+    --sidebar-primary: 0 80% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 91%;
+    --sidebar-ring: 0 80% 50%;
+
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-climate: 'Climate Crisis', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --checker-size: 20px;
+    --checker-color: hsl(0 80% 50%);
+    --checker-bg: hsl(0 0% 100%);
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 0 80% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 80% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-climate {
+    font-family: var(--font-climate);
+  }
+
+  .checker-pattern {
+    background-image:
+      linear-gradient(45deg, var(--checker-color) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--checker-color) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--checker-color) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--checker-color) 75%);
+    background-size: var(--checker-size) var(--checker-size);
+    background-position: 0 0, 0 calc(var(--checker-size)/2), calc(var(--checker-size)/2) calc(-1 * var(--checker-size)/2), calc(-1 * var(--checker-size)/2) 0;
+  }
+
+  .checker-border-top {
+    position: relative;
+  }
+  .checker-border-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background-image:
+      linear-gradient(45deg, hsl(0 80% 50%) 25%, transparent 25%),
+      linear-gradient(-45deg, hsl(0 80% 50%) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, hsl(0 80% 50%) 75%),
+      linear-gradient(-45deg, transparent 75%, hsl(0 80% 50%) 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  }
+
+  .checker-border-bottom {
+    position: relative;
+  }
+  .checker-border-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background-image:
+      linear-gradient(45deg, hsl(0 80% 50%) 25%, transparent 25%),
+      linear-gradient(-45deg, hsl(0 80% 50%) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, hsl(0 80% 50%) 75%),
+      linear-gradient(-45deg, transparent 75%, hsl(0 80% 50%) 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  }
+
+  .checker-divider {
+    height: 12px;
+    background-image:
+      linear-gradient(45deg, hsl(0 80% 50%) 25%, transparent 25%),
+      linear-gradient(-45deg, hsl(0 80% 50%) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, hsl(0 80% 50%) 75%),
+      linear-gradient(-45deg, transparent 75%, hsl(0 80% 50%) 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  }
+
+  .checker-subtle {
+    --checker-color: hsl(0 80% 50% / 0.07);
+    --checker-size: 40px;
+    background-image:
+      linear-gradient(45deg, var(--checker-color) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--checker-color) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--checker-color) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--checker-color) 75%);
+    background-size: var(--checker-size) var(--checker-size);
+    background-position: 0 0, 0 calc(var(--checker-size)/2), calc(var(--checker-size)/2) calc(-1 * var(--checker-size)/2), calc(-1 * var(--checker-size)/2) 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
